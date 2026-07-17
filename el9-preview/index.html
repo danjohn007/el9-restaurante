@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El 9 Restaurante Lounge Yucateco</title>
+  <meta name="description" content="El 9 Restaurante Lounge Yucateco en Queretaro. Cocina yucateca tradicional, desayunos, comidas y sucursales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #050403;
+      --carbon: #1d1714;
+      --brown: #3a2417;
+      --gold: #d6a600;
+      --orange: #e3851a;
+      --cream: #f7efe2;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--cream);
+      font-family: "Montserrat", Arial, sans-serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      border-bottom: 1px solid rgba(214, 166, 0, 0.22);
+    }
+
+    .nav-wrap {
+      width: min(1220px, calc(100% - 32px));
+      min-height: 104px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand img {
+      width: 112px;
+      height: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .main-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 0;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .main-nav a::before {
+      content: "*";
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .main-nav a:hover {
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(214, 166, 0, 0.65);
+      background: transparent;
+      color: var(--gold);
+      min-height: 44px;
+      padding: 0 18px;
+      font: 700 12px "Montserrat", Arial, sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 104px;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-slider,
+    .slide {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 900ms ease, transform 1800ms ease;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.28) 48%, rgba(0, 0, 0, 0.7)),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.82));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1180px, calc(100% - 32px));
+      min-height: calc(100vh - 104px);
+      margin: 0 auto;
+      display: grid;
+      align-items: center;
+      padding: 48px 0 72px;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+    }
+
+    .hero-logo {
+      width: clamp(150px, 18vw, 230px);
+      margin-bottom: 34px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 780px;
+      color: var(--white);
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 0.95;
+    }
+
+    .hero-copy p {
+      max-width: 540px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(16px, 1.7vw, 20px);
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .button-primary {
+      background: var(--gold);
+      color: #090604;
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, 0.42);
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .slider-controls {
+      position: absolute;
+      right: 32px;
+      bottom: 32px;
+      z-index: 4;
+      display: flex;
+      gap: 12px;
+    }
+
+    .slider-button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.36);
+      color: var(--white);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .slider-button:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .intro {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 239, 226, 0.98)),
+        var(--cream);
+      color: var(--brown);
+      border-top: 4px solid var(--gold);
+      border-bottom: 4px solid var(--gold);
+      padding: clamp(64px, 9vw, 112px) 0;
+    }
+
+    .section-wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: clamp(34px, 7vw, 82px);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .intro h2 {
+      color: var(--brown);
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: 1;
+    }
+
+    .intro p {
+      margin: 18px 0 0;
+      color: #4f382d;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .seal {
+      border-left: 4px solid var(--gold);
+      padding-left: 24px;
+    }
+
+    .access-section {
+      background:
+        linear-gradient(180deg, #17110f, #070605),
+        var(--black);
+      padding: clamp(70px, 9vw, 118px) 0;
+    }
+
+    .section-heading {
+      max-width: 780px;
+      margin: 0 auto 50px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      color: var(--white);
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 1;
+    }
+
+    .section-heading p {
+      margin: 16px auto 0;
+      max-width: 620px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(20px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .access-link {
+      text-align: center;
+    }
+
+    .circle-photo {
+      width: min(100%, 310px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 8px solid var(--white);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+      background: var(--cream);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .circle-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms ease;
+    }
+
+    .access-link h3 {
+      margin-top: 22px;
+      color: var(--white);
+      font: 700 16px "Montserrat", Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    .access-link p {
+      margin: 10px auto 0;
+      max-width: 270px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .access-link:hover .circle-photo {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 36px 90px rgba(214, 166, 0, 0.18);
+    }
+
+    .access-link:hover img {
+      transform: scale(1.12);
+    }
+
+    .reserve-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 20px 46px rgba(214, 166, 0, 0.38);
+      transition: transform 180ms ease;
+    }
+
+    .reserve-float:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .reserve-float svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-wrap {
+        min-height: 84px;
+      }
+
+      .brand img {
+        width: 88px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 84px;
+        right: 16px;
+        display: none;
+        width: min(310px, calc(100vw - 32px));
+        padding: 16px;
+        border: 1px solid rgba(214, 166, 0, 0.28);
+        background: rgba(0, 0, 0, 0.96);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      }
+
+      .main-nav.is-open {
+        display: grid;
+      }
+
+      .hero {
+        padding-top: 84px;
+      }
+
+      .hero-content {
+        min-height: calc(100vh - 84px);
+      }
+
+      .intro-grid,
+      .access-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .circle-photo {
+        width: min(78vw, 310px);
+      }
+
+      .slider-controls {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-copy {
+        padding-top: 32px;
+      }
+
+      .hero-logo {
+        width: 132px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .slider-button {
+        width: 44px;
+        height: 44px;
+      }
+
+      .reserve-float {
+        right: 16px;
+        bottom: 16px;
+        width: 62px;
+        height: 62px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <img src="img/logo-blanco.png" alt="El 9 Restaurante Lounge Yucateco">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false">Menu</button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegacion principal">
+        <a href="#historia">Nosotros</a>
+        <a href="#menu">Menu</a>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#facturacion">Facturacion</a>
+        <a href="#galeria">Galeria</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-label="El 9 Restaurante Lounge Yucateco">
+      <div class="hero-slider" aria-hidden="true">
+        <img class="slide is-active" src="img/el9-slide-1.jpg" alt="">
+        <img class="slide" src="img/el9-slide-2.jpg" alt="">
+        <img class="slide" src="img/el9-slide-3.jpg" alt="">
+        <img class="slide" src="img/el9-slide-4.jpg" alt="">
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <img class="hero-logo" src="img/logo-blanco.png" alt="El 9 Restaurante Lounge Yucateco">
+          <h1>Un pedacito de Yucatan en Queretaro</h1>
+          <p>Recetas familiares, cocina yucateca tradicional y un ambiente calido para desayunar, comer y compartir sin prisa.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Ver menu</a>
+            <a class="button button-secondary" href="#historia">Conocer El 9</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls" aria-label="Controles del slider">
+        <button class="slider-button" id="prevSlide" type="button" aria-label="Imagen anterior">&#8249;</button>
+        <button class="slider-button" id="nextSlide" type="button" aria-label="Imagen siguiente">&#8250;</button>
+      </div>
+    </section>
+
+    <section id="historia" class="intro">
+      <div class="section-wrap intro-grid">
+        <div>
+          <p class="eyebrow">Restaurante Lounge Yucateco</p>
+          <h2>Tradicion familiar desde la mesa</h2>
+        </div>
+
+        <div class="seal">
+          <p>El 9 abrio sus puertas en Queretaro el 20 de marzo de 2010, con recetas inspiradas en mas de 60 anos de tradicion familiar yucateca.</p>
+          <p>La idea es conservar el sabor de casa: platillos emblematicos, servicio calido y una experiencia pensada para disfrutarse en familia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="access-section">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Explora El 9</p>
+          <h2>Sabores para volver</h2>
+          <p>Estos accesos pueden llevar al menu, reservaciones o sucursales. Por ahora los dejamos listos para conectar a donde necesites.</p>
+        </div>
+
+        <div class="access-grid">
+          <a class="access-link" href="https://simples-menus.com/restaurant/el-nueve-desayunos" target="_blank" rel="noopener noreferrer">
+            <div class="circle-photo">
+              <img src="img/acceso1.png" alt="Platillos yucatecos">
+            </div>
+            <h3>Desayunos</h3>
+            <p>Empieza el dia con antojitos, sabores de la region y cafe de sobremesa.</p>
+          </a>
+
+          <a class="access-link" href="https://simples-menus.com/restaurant/el-nueve?location=JAR" target="_blank" rel="noopener noreferrer">
+            <div class="circle-photo">
+              <img src="img/acceso2.png" alt="Platillo servido en mesa">
+            </div>
+            <h3>Comidas</h3>
+            <p>Recetas tradicionales para compartir al centro o disfrutar plato por plato.</p>
+          </a>
+
+          <a class="access-link" href="#sucursales">
+            <div class="circle-photo">
+              <img src="img/acceso3.png" alt="Taco con guacamole">
+            </div>
+            <h3>Sucursales</h3>
+            <p>Encuentra ubicaciones, horarios y telefonos de El 9 en Queretaro.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sucursales" class="intro">
+      <div class="section-wrap intro-grid">
+        <div>
+          <p class="eyebrow">Queretaro</p>
+          <h2>Dos sucursales para visitarnos</h2>
+        </div>
+        <div class="seal">
+          <p><strong>El 9 BQ:</strong> Blvd. Bernardo Quintana #9, Alamos 2da Seccion. Tel. (442) 245 2694.</p>
+          <p><strong>El 9 JH:</strong> Hda. Chintepec 114, Jardines de la Hacienda. Tel. (442) 215 7706.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="reserve-float" href="https://aidereservaciones.com/el9/" target="_blank" rel="noopener noreferrer" aria-label="Reservar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M8 7V3m8 4V3M5 11h14M7 5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>
+    </svg>
+  </a>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const nextSlide = document.getElementById("nextSlide");
+    const prevSlide = document.getElementById("prevSlide");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.getElementById("mainNav");
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+      slides.forEach((slide) => slide.classList.remove("is-active"));
+      slides[index].classList.add("is-active");
+    }
+
+    function goToSlide(direction) {
+      currentSlide = (currentSlide + direction + slides.length) % slides.length;
+      showSlide(currentSlide);
+      window.clearInterval(sliderTimer);
+      sliderTimer = window.setInterval(() => goToSlide(1), 5200);
+    }
+
+    nextSlide.addEventListener("click", () => goToSlide(1));
+    prevSlide.addEventListener("click", () => goToSlide(-1));
+    sliderTimer = window.setInterval(() => goToSlide(1), 5200);
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>

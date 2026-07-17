@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>El 9 Restaurante Lounge Yucateco</title>
+  <meta name="description" content="Restaurante lounge yucateco con menú, sucursales, galería y facturación." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D7A600',
+            orange9: '#F28A17',
+            dark9: '#000000',
+            cream9: '#F6EFE2',
+            brown9: '#3B2418'
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'Arial', 'sans-serif'],
+            serif: ['Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html{scroll-behavior:smooth}
+    body{overflow-x:hidden}
+
+    .hero-slide{
+      opacity:0;
+      transition:opacity .9s ease;
+    }
+
+    .hero-slide.active{
+      opacity:1;
+    }
+
+    .nav-link{letter-spacing:.38em}
+
+    .nav-item{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:.52rem;
+      line-height:1;
+      white-space:nowrap;
+    }
+
+    .nav-star{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:.85rem;
+      height:.85rem;
+      font-size:1.05rem;
+      line-height:1;
+      transform:translateY(.04em);
+      flex:0 0 auto;
+    }
+
+    .nav-text{
+      display:inline-flex;
+      align-items:center;
+      line-height:1;
+    }
+
+    .nav-caret{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:1rem;
+      height:1rem;
+      margin-left:.05rem;
+      transform:translateY(.01em);
+      transition:transform .25s ease;
+      flex:0 0 auto;
+    }
+
+    .group:hover .nav-caret{
+      transform:translateY(.01em) rotate(180deg);
+    }
+
+    .dropdown{
+      visibility:hidden;
+      opacity:0;
+      transform:translate(-50%,12px);
+      transition:.25s ease;
+    }
+
+    .group:hover .dropdown{
+      visibility:visible;
+      opacity:1;
+      transform:translate(-50%,0);
+    }
+
+    .play-pulse{
+      box-shadow:0 0 0 0 rgba(255,255,255,.65);
+      animation:pulse 1.8s infinite;
+    }
+
+    .mobile-panel{
+      background:
+        radial-gradient(circle at 15% 0%,rgba(215,166,0,.28),transparent 28%),
+        radial-gradient(circle at 100% 35%,rgba(242,138,23,.18),transparent 30%),
+        linear-gradient(180deg,#101010 0%,#030303 54%,#000 100%);
+    }
+
+    .mobile-link{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      overflow:hidden;
+      border:1px solid rgba(215,166,0,.24);
+      border-radius:1.4rem;
+      padding:1.05rem 1.15rem;
+      background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+      box-shadow:0 16px 42px rgba(0,0,0,.28);
+      transition:.25s ease;
+    }
+
+    .mobile-link:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg,rgba(215,166,0,.16),transparent 55%);
+      opacity:0;
+      transition:.25s ease;
+    }
+
+    .mobile-link:hover{
+      transform:translateX(-4px);
+      border-color:rgba(215,166,0,.55);
+      background:rgba(255,255,255,.075);
+    }
+
+    .mobile-link:hover:before{
+      opacity:1;
+    }
+
+    .mobile-link span{
+      position:relative;
+      z-index:1;
+      display:inline-flex;
+      align-items:center;
+      gap:.75rem;
+      line-height:1;
+    }
+
+    .mobile-link small{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:1rem;
+      height:1rem;
+      font-size:1.15rem;
+      line-height:1;
+      color:#D7A600;
+      transform:translateY(.04em);
+    }
+
+    .mobile-link b{
+      position:relative;
+      z-index:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:2rem;
+      width:2rem;
+      border-radius:999px;
+      background:rgba(215,166,0,.12);
+      color:#D7A600;
+      font-size:1.35rem;
+      font-weight:400;
+    }
+
+    @keyframes pulse{
+      70%{box-shadow:0 0 0 24px rgba(255,255,255,0)}
+      100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}
+    }
+  </style>
+
+   <style>
+.gallery-card{
+  position:relative;
+  display:block;
+  overflow:visible;
+  transform:rotate(0deg);
+  transition:.45s ease;
+}
+.gallery-card:nth-child(2n){
+  transform:rotate(-4deg);
+}
+.gallery-card:nth-child(3n){
+  transform:rotate(3deg);
+}
+.gallery-card:hover{
+  z-index:20;
+  transform:rotate(0deg) scale(1.08);
+}
+.gallery-img-wrap{
+  position:relative;
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+}
+.gallery-img-wrap img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transition:.7s ease;
+}
+.gallery-card:hover img{
+  transform:scale(1.14);
+  filter:brightness(.72);
+}
+.gallery-label{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(.9);
+  background:#111;
+  color:#fff;
+  padding:8px 14px;
+  font-size:12px;
+  opacity:0;
+  transition:.35s ease;
+  white-space:nowrap;
+}
+.gallery-card:hover .gallery-label{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+.gallery-page,
+.gallery-nav{
+  transition:.25s ease;
+}
+.gallery-page:hover,
+.gallery-nav:hover{
+  transform:translateY(-3px);
+}
+.gallery-nav:disabled{
+  opacity:.45;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body class="bg-cream9 text-brown9">
+
+  <header class="fixed left-0 top-0 z-50 w-full bg-black">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:py-5">
+
+      <a href="#inicio" class="flex items-center">
+        <img src="img/logo-blanco.png" alt="El 9" class="h-24 w-auto sm:h-28 lg:h-32" />
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[14px] font-medium uppercase text-gold lg:flex xl:gap-9">
+
+        <a href="#nosotros" class="nav-link nav-item transition hover:text-white">
+          <span class="nav-star">*</span>
+          <span class="nav-text">Nosotros</span>
+        </a>
+
+        <div class="group relative">
+          <a href="#menu" class="nav-link nav-item transition hover:text-white">
+            <span class="nav-star">*</span>
+            <span class="nav-text">Menú</span>
+            <span class="nav-caret" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+          </a>
+
+          <div class="dropdown absolute left-1/2 top-full mt-6 w-60 rounded-2xl border border-gold/25 bg-black p-3 shadow-2xl">
+            <a href="https://simples-menus.com/restaurant/el-nueve-desayunos" class="block rounded-xl px-4 py-3 text-xs tracking-[.22em] hover:bg-white/10 hover:text-white">Desayunos</a>
+            <a href="https://simples-menus.com/restaurant/el-nueve?location=JAR" class="block rounded-xl px-4 py-3 text-xs tracking-[.22em] hover:bg-white/10 hover:text-white">Comidas</a>
+          </div>
+        </div>
+
+        <a href="#sucursales" class="nav-link nav-item transition hover:text-white">
+          <span class="nav-star">*</span>
+          <span class="nav-text">Sucursales</span>
+        </a>
+
+        <div class="group relative">
+          <a href="#facturacion" class="nav-link nav-item transition hover:text-white">
+            <span class="nav-star">*</span>
+            <span class="nav-text">Facturación</span>
+            <span class="nav-caret" aria-hidden="true">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+          </a>
+
+          <div class="dropdown absolute left-1/2 top-full mt-6 w-80 rounded-2xl border border-gold/25 bg-black p-3 shadow-2xl">
+            <a href="#facturacion" class="block rounded-xl px-4 py-3 text-xs tracking-[.18em] hover:bg-white/10 hover:text-white">Bernardo Quintana</a>
+            <a href="#facturacion" class="block rounded-xl px-4 py-3 text-xs tracking-[.18em] hover:bg-white/10 hover:text-white">Jardines de la Hacienda</a>
+          </div>
+        </div>
+
+        <a href="#galeria" class="nav-link nav-item transition hover:text-white">
+          <span class="nav-star">*</span>
+          <span class="nav-text">Galeria</span>
+        </a>
+
+      </nav>
+
+      <button id="openMenu" class="rounded-full border border-gold px-5 py-2 text-xs font-bold uppercase tracking-[.22em] text-gold lg:hidden">
+        Menú
+      </button>
+
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="fixed inset-0 z-[80] hidden bg-black/80 backdrop-blur-sm">
+    <aside class="mobile-panel ml-auto flex h-full w-[88%] max-w-sm flex-col overflow-y-auto border-l border-gold/25 p-7 text-gold shadow-[0_0_80px_rgba(0,0,0,.75)]">
+
+      <div class="flex items-start justify-between gap-5">
+        <div>
+          <img src="img/logo-blanco.png" alt="Logo" class="h-28 w-auto" />
+          <p class="mt-4 max-w-[230px] text-[10px] font-semibold uppercase leading-6 tracking-[.32em] text-white/55">
+            Restaurante Lounge Yucateco
+          </p>
+        </div>
+
+        <button id="closeMenu" class="flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-white/5 text-3xl leading-none text-white transition hover:bg-gold hover:text-black" aria-label="Cerrar menú">
+          &times;
+        </button>
+      </div>
+
+      <div class="mt-8 h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+
+      <nav class="mt-8 flex flex-col gap-4 text-[13px] font-semibold uppercase tracking-[.24em]">
+        <a href="#nosotros" class="mobile-link"><span><small>*</small>Nosotros</span><b>›</b></a>
+        <a href="#menu" class="mobile-link"><span><small>*</small>Menú</span><b>›</b></a>
+        <a href="#sucursales" class="mobile-link"><span><small>*</small>Sucursales</span><b>›</b></a>
+        <a href="#facturacion" class="mobile-link"><span><small>*</small>Facturación</span><b>›</b></a>
+        <a href="#galeria" class="mobile-link"><span><small>*</small>Galeria</span><b>›</b></a>
+      </nav>
+
+      <div class="mt-auto pt-10">
+        <a href="#contacto" class="flex items-center justify-center rounded-full bg-gold px-6 py-4 text-xs font-black uppercase tracking-[.22em] text-black shadow-[0_18px_40px_rgba(215,166,0,.18)]">
+          Reservar
+        </a>
+        <p class="mt-6 text-center text-[10px] uppercase tracking-[.28em] text-white/45">
+          Tradición · Sabor · Yucatán
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <main id="inicio" class="pt-[80px] lg:pt-[150px]">
+
+    <section class="relative h-[30vh] min-h-[240px] overflow-hidden bg-black md:h-[92vh]">
+
+      <img src="img/el9-slide-1.jpg" class="hero-slide active absolute inset-0 h-full w-full object-cover" alt="Platillos yucatecos" />
+      <img src="img/el9-slide-2.jpg" class="hero-slide absolute inset-0 h-full w-full object-cover" alt="Restaurante" />
+      <img src="img/el9-slide-3.jpg" class="hero-slide absolute inset-0 h-full w-full object-cover" alt="Cocina yucateca" />
+      <img src="img/el9-slide-4.jpg" class="hero-slide absolute inset-0 h-full w-full object-cover" alt="Cocina yucateca" />
+
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <button id="prevSlide" class="absolute left-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur transition hover:bg-gold hover:text-black md:left-8 md:h-14 md:w-14" aria-label="Imagen anterior">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <button id="nextSlide" class="absolute right-4 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/45 text-white backdrop-blur transition hover:bg-gold hover:text-black md:right-8 md:h-14 md:w-14" aria-label="Imagen siguiente">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+      <div class="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3">
+        <button class="hero-dot h-2.5 w-2.5 rounded-full bg-white transition" aria-label="Slide 1"></button>
+        <button class="hero-dot h-2.5 w-2.5 rounded-full bg-white/40 transition" aria-label="Slide 2"></button>
+        <button class="hero-dot h-2.5 w-2.5 rounded-full bg-white/40 transition" aria-label="Slide 3"></button>
+        <button class="hero-dot h-2.5 w-2.5 rounded-full bg-white/40 transition" aria-label="Slide 4"></button>
+      </div>
+
+      <div class="relative z-10 flex h-full items-center justify-center px-5 text-center">
+        <button id="playVideo" class="play-pulse flex h-24 w-24 items-center justify-center rounded-full bg-white text-orange9 transition hover:scale-110 md:h-28 md:w-28" aria-label="Reproducir video">
+          <span class="ml-2 block h-0 w-0 border-y-[22px] border-l-[34px] border-y-transparent border-l-orange9 md:border-y-[24px] md:border-l-[38px]"></span>
+        </button>
+      </div>
+
+    </section>
+
+
+    <section class="border-y-4 border-[#D7A600] bg-white py-24">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-14 px-6">
+    <a href="#" class="group">
+      <div class="h-[320px] w-[320px] overflow-hidden rounded-full ring-[10px] ring-white shadow-[0_30px_70px_rgba(0,0,0,.15)] transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_40px_90px_rgba(0,0,0,.28)]">
+        <img src="img/acceso1.png" alt="Menú 1" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.30]">
+      </div>
+    </a>
+
+    <a href="#" class="group">
+      <div class="h-[380px] w-[380px] overflow-hidden rounded-full ring-[10px] ring-white shadow-[0_30px_70px_rgba(0,0,0,.15)] transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_40px_90px_rgba(0,0,0,.28)]">
+        <img src="img/acceso2.png" alt="Menú 2" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.30]">
+      </div>
+    </a>
+
+    <a href="#" class="group">
+      <div class="h-[320px] w-[320px] overflow-hidden rounded-full ring-[10px] ring-white shadow-[0_30px_70px_rgba(0,0,0,.15)] transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_40px_90px_rgba(0,0,0,.28)]">
+        <img src="img/acceso3.png" alt="Menú 3" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.30]">
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="nosotros" class="relative overflow-hidden bg-black py-24 lg:py-32">
+  <div class="absolute inset-0 opacity-[0.03]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:30px 30px;"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6">
+    <div class="mb-20 text-center">
+      <h2 class="text-5xl font-light uppercase tracking-[0.12em] text-white md:text-7xl">Acerca de Nosotros</h2>
+    </div>
+
+    <div class="grid items-center gap-16 lg:grid-cols-[480px_1fr]">
+      <div class="flex justify-center lg:justify-start">
+        <div class="group relative w-full max-w-[520px]">
+          <img src="img/el92-1.png" alt="Acerca de Nosotros" class="h-auto w-full object-contain transition duration-700 group-hover:scale-105">
+        </div>
+      </div>
+
+      <div>
+        <img src="img/logo-blanco.png" alt="El 9" class="mx-auto mb-10 block h-36">
+
+        <h3 class="text-2xl font-light italic uppercase tracking-[0.18em] text-white md:text-3xl">
+          "Un pedacito de Yucatán en el corazón de Querétaro"
+        </h3>
+
+        <div class="mt-8 space-y-6 text-justify text-[15px] leading-8 text-white/90">
+          <p>El 20 de marzo de 2010 abrimos nuestras puertas en Querétaro. Con una trayectoria de 12 años y más de 60 años de tradición familiar, somos <strong>El 9</strong>, un restaurante tradicional de gastronomía yucateca donde hemos recopilado las emblemáticas recetas de la cocina de Yucatán, conservando el auténtico toque de nuestra familia.</p>
+          <p>Trabajamos día con día para brindar una experiencia gastronómica única, creando un deleite sensorial para el paladar de todos nuestros clientes en un ambiente cálido, agradable y 100% familiar.</p>
+          <p>¡Gracias por permitirnos ser parte de tu historia, de Querétaro y de continuar con esta gran tradición queretanamente yucateca!</p>
+          <p>Contamos con dos sucursales: <strong>Bernardo Quintana</strong> y <strong>Jardines de la Hacienda</strong>. Conoce nuestras ubicaciones, horarios y teléfonos <a href="#sucursales" class="font-bold text-[#D7A600] transition hover:text-white">AQUÍ</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    
+
+    
+    <section id="menu" class="border-y-4 border-[#D7A600] bg-[#262121] py-20">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[1fr_1.45fr]">
+    <div class="text-center lg:text-left">
+      <h2 class="text-6xl font-light uppercase tracking-[0.16em] text-white md:text-8xl">Menú</h2>
+    </div>
+
+    <div class="flex flex-col items-center justify-center gap-12 sm:flex-row">
+      <a href="https://simples-menus.com/restaurant/el-nueve-desayunos" target="_blank" rel="noopener noreferrer" class="group text-center">
+        <div class="h-[240px] w-[240px] overflow-hidden rounded-full border-[3px] border-white shadow-[0_25px_60px_rgba(0,0,0,.35)] transition duration-500 group-hover:-translate-y-3 group-hover:border-[#D7A600]">
+          <img src="img/menu1.png" alt="Desayunos" class="h-full w-full object-cover transition duration-700 group-hover:scale-125">
+        </div>
+        <p class="mt-5 text-xs font-semibold uppercase tracking-[0.65em] text-white transition group-hover:text-[#D7A600]">Desayunos</p>
+      </a>
+
+      <a href="https://simples-menus.com/restaurant/el-nueve?location=JAR" target="_blank" rel="noopener noreferrer" class="group text-center">
+        <div class="h-[240px] w-[240px] overflow-hidden rounded-full border-[3px] border-white shadow-[0_25px_60px_rgba(0,0,0,.35)] transition duration-500 group-hover:-translate-y-3 group-hover:border-[#D7A600]">
+          <img src="img/menu2.png" alt="Comidas" class="h-full w-full object-cover transition duration-700 group-hover:scale-125">
+        </div>
+        <p class="mt-5 text-xs font-semibold uppercase tracking-[0.65em] text-white transition group-hover:text-[#D7A600]">Comidas</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+    
+
+ 
+
+<section id="galeria" class="bg-black py-24">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 class="mb-16 text-center text-6xl font-light uppercase tracking-[0.18em] text-white md:text-8xl">Galería</h2>
+
+    <div id="galleryGrid" class="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-4"></div>
+
+    <div class="mt-16 flex flex-wrap items-center justify-center gap-5">
+      <button id="galleryPrev" class="gallery-nav rounded-xl bg-[#D9D9D9] px-8 py-3 font-semibold text-[#D7A600]">Prev</button>
+      <div id="galleryPages" class="flex items-center gap-4"></div>
+      <button id="galleryNext" class="gallery-nav rounded-xl bg-[#D9D9D9] px-8 py-3 font-semibold text-[#D7A600]">Next</button>
+    </div>
+  </div>
+</section>
+
+
+  
+
+
+
+<section id="sucursales" class="bg-[#262121] px-6 py-24 text-white">
+  <div class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1fr_1.25fr]">
+    
+    <div>
+      <h2 class="mb-14 text-5xl font-light uppercase leading-tight tracking-[0.16em] md:text-7xl">
+        Nuestras<br>Sucursales
+      </h2>
+
+      <div class="space-y-10 text-[15px] leading-7 tracking-[0.06em]">
+        <div>
+          <h3 class="mb-4 font-bold uppercase tracking-[0.18em]">EL 9 BQ</h3>
+          <p>Blv. Bernardo Quintana #9 Álamos 2da Sección</p>
+          <p class="mt-4 font-bold">Horario:</p>
+          <p>Abierto de Lunes a Domingo de 9am – 6pm</p>
+          <p class="mt-3">Desayunos 9am -12pm</p>
+          <p>Comida 12pm – 6pm</p>
+          <p class="mt-3">Tel: (442) 245 2694</p>
+        </div>
+
+        <div>
+          <h3 class="mb-4 font-bold uppercase tracking-[0.18em]">EL 9 JH</h3>
+          <p>Hda. Chintepec 114. Col. Jardines de la Hacienda.</p>
+          <p class="mt-4 font-bold">Horario:</p>
+          <p>Abierto de Lunes a Domingo de 9am – 6pm</p>
+          <p class="mt-3">Desayunos 9am -12pm</p>
+          <p>Comida 12pm – 6pm</p>
+          <p class="mt-3">Tel: (442) 215 7706</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-8 lg:pt-40">
+      <iframe
+        src="https://www.google.com/maps?q=Restaurante%20El%209%20BQ%20Quer%C3%A9taro&output=embed"
+        class="h-[280px] w-full border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+
+      <iframe
+        src="https://www.google.com/maps?q=Restaurante%20El%209%20Jardines%20de%20la%20Hacienda%20Quer%C3%A9taro&output=embed"
+        class="h-[280px] w-full border-0"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+  </main>
+
+  <div id="videoModal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-md">
+
+    <button id="closeVideo" class="absolute right-5 top-5 z-30 flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-white text-3xl font-light leading-none text-black transition hover:bg-gold" aria-label="Cerrar video">
+      &times;
+    </button>
+
+    <div class="relative w-full max-w-6xl rounded-[2rem] border border-gold/25 bg-black p-3 shadow-[0_30px_120px_rgba(0,0,0,.75)]">
+
+      <video id="heroVideo" class="aspect-video w-full rounded-[1.4rem] bg-black object-cover" controls playsinline>
+        <source src="video/video-el9.mp4" type="video/mp4" />
+        Tu navegador no soporta video HTML5.
+      </video>
+
+    </div>
+
+  </div>
+
+  
+
+<footer class="bg-[#0b0d12] px-6 pt-12 pb-6 text-white">
+  <div class="mx-auto w-full max-w-[760px]">
+
+    <div class="grid gap-10 text-center md:grid-cols-3 md:items-start md:gap-0">
+      <div class="flex justify-center">
+        <img src="img/logo-blanco.png" alt="El 9" class="h-[118px] w-auto">
+      </div>
+
+      <div class="pt-1">
+        <p class="mb-5 text-[9px] text-white/20">Restaurante El 9 Yucateco</p>
+
+        <nav class="text-[12px] uppercase leading-[1.9] tracking-[0.18em] text-[#D7A600] sm:tracking-[0.22em]">
+          <div class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <a href="#nosotros" class="hover:text-white">*Nosotros</a>
+            <a href="#menu" class="hover:text-white">*Menú⌄</a>
+          </div>
+
+          <div>
+            <a href="#sucursales" class="hover:text-white">*Sucursales</a>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <a href="#facturacion" class="hover:text-white">*Facturación⌄</a>
+            <a href="#galeria" class="hover:text-white">*Galeria</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <div class="text-center">
+          <div class="flex justify-center gap-8 text-[24px] text-white/45">
+            <a href="#" class="hover:text-[#D7A600]"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-[#D7A600]"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+
+          <a href="#" class="mt-4 block text-[34px] text-white/45 hover:text-[#D7A600]">
+            <i class="fa-brands fa-tripadvisor"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-10 sm:grid-cols-2 sm:gap-24 md:gap-40">
+      <a href="#" class="text-center">
+        <img src="img/google-logo.png" alt="Google" class="mx-auto h-7">
+        <p class="mt-4 text-[11px] font-bold text-white">Jardines de la hacienda</p>
+      </a>
+
+      <a href="#" class="text-center">
+        <img src="img/google-logo.png" alt="Google" class="mx-auto h-7">
+        <p class="mt-4 text-[11px] font-bold text-white">Bernardo Quintana</p>
+      </a>
+    </div>
+
+    <div class="mt-10 text-center">
+      <p class="text-[10px] leading-5 text-white/20">
+        © El 9 2023. All Rights Reserved. Created by i45Grados
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- Botón Flotante Reservaciones -->
+<a
+  href="https://aidereservaciones.com/el9/?fbclid=PAdGRleAS37DpwZG9mAmV4dG4DYWVtAjExAHNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp-a3aOiS4Ph16JKKGRqdGRpiLOyuieM2CSaHfuTcnrV2AOgR6SnVlj4-lBdf_aem_81K74M-1m1dYl_P1ihacQA&utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group fixed bottom-8 right-8 z-[9999] flex items-center">
+
+    <span
+      class="mr-4 rounded-full bg-[#D7A600] px-5 py-3 text-xs font-bold uppercase tracking-[.20em] text-black opacity-0 shadow-xl transition-all duration-300 group-hover:opacity-100">
+      Reserva aquí
+    </span>
+
+    <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-[#D7A600] shadow-[0_20px_50px_rgba(215,166,0,.45)] transition-all duration-300 group-hover:scale-110">
+
+        <span class="absolute h-full w-full animate-ping rounded-full bg-[#D7A600]/40"></span>
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="relative h-9 w-9 text-black"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2">
+
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8 7V3m8 4V3M5 11h14M7 5h10a2 2 0 012 2v11a2 2 0 01-2
+                2H7a2 2 0 01-2-2V7a2 2 0 012-2z"/>
+
+        </svg>
+
+    </div>
+
+</a>
+
+  <script>
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const prevSlide = document.getElementById('prevSlide');
+    const nextSlide = document.getElementById('nextSlide');
+
+    let currentSlide = 0;
+    let sliderTimer;
+
+    function showSlide(index){
+      slides.forEach((slide) => slide.classList.remove('active'));
+      dots.forEach((dot) => {
+        dot.classList.remove('bg-white');
+        dot.classList.add('bg-white/40');
+      });
+
+      slides[index].classList.add('active');
+
+      if(dots[index]){
+        dots[index].classList.remove('bg-white/40');
+        dots[index].classList.add('bg-white');
+      }
+    }
+
+    function goNext(){
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function goPrev(){
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function resetSliderTimer(){
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(goNext, 4500);
+    }
+
+    nextSlide.addEventListener('click', () => {
+      goNext();
+      resetSliderTimer();
+    });
+
+    prevSlide.addEventListener('click', () => {
+      goPrev();
+      resetSliderTimer();
+    });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+        resetSliderTimer();
+      });
+    });
+
+    sliderTimer = setInterval(goNext, 4500);
+
+    const openMenu = document.getElementById('openMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    openMenu.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+    });
+
+    closeMenu.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    const playVideo = document.getElementById('playVideo');
+    const videoModal = document.getElementById('videoModal');
+    const closeVideo = document.getElementById('closeVideo');
+    const heroVideo = document.getElementById('heroVideo');
+
+    function openVideoModal(){
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        heroVideo.play().catch(() => {});
+      }, 150);
+    }
+
+    function closeVideoModal(){
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+
+      heroVideo.pause();
+      heroVideo.currentTime = 0;
+    }
+
+    playVideo.addEventListener('click', openVideoModal);
+    closeVideo.addEventListener('click', closeVideoModal);
+
+    videoModal.addEventListener('click', (event) => {
+      if(event.target === videoModal){
+        closeVideoModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if(event.key === 'Escape' && !videoModal.classList.contains('hidden')){
+        closeVideoModal();
+      }
+    });
+  </script>
+
+
+  <script>
+const galleryImages=[
+  "img/El9yucateco-2-scaled.jpg","img/El9yucateco-9-scaled.jpg","img/IMG_8146-1-scaled.jpg","img/El9yucateco-3-scaled.jpg",
+  "img/DSC5804-scaled.jpg","img/El9yucateco-11-scaled.jpg","img/DSC5740-scaled.jpg","img/IMG_8175-scaled.jpg",
+  "img/galeria9.jpg","img/galeria10.jpg","img/galeria11.jpg","img/galeria12.jpg",
+  "img/galeria13.jpg","img/galeria14.jpg","img/galeria15.jpg","img/galeria16.jpg",
+  "img/galeria17.jpg","img/galeria18.jpg","img/galeria19.jpg","img/galeria20.jpg"
+];
+
+const galleryGrid=document.getElementById("galleryGrid");
+const galleryPages=document.getElementById("galleryPages");
+const galleryPrev=document.getElementById("galleryPrev");
+const galleryNext=document.getElementById("galleryNext");
+
+let galleryPage=1;
+const galleryPerPage=8;
+
+function renderGallery(){
+  const start=(galleryPage-1)*galleryPerPage;
+  const end=start+galleryPerPage;
+  const totalPages=Math.ceil(galleryImages.length/galleryPerPage);
+
+  galleryGrid.innerHTML=galleryImages.slice(start,end).map((src,index)=>`
+    <a href="${src}" target="_blank" class="gallery-card">
+      <div class="gallery-img-wrap">
+        <img src="${src}" alt="Galería ${start+index+1}">
+        <span class="gallery-label">El9yucateco-${start+index+1}</span>
+      </div>
+    </a>
+  `).join("");
+
+  galleryPages.innerHTML="";
+  for(let i=1;i<=totalPages;i++){
+    galleryPages.innerHTML+=`
+      <button data-page="${i}" class="gallery-page flex h-11 w-11 items-center justify-center rounded-xl font-semibold ${galleryPage===i ? "bg-[#D7A600] text-white" : "bg-[#D9D9D9] text-[#D7A600]"}">${i}</button>
+    `;
+  }
+
+  galleryPrev.disabled=galleryPage===1;
+  galleryNext.disabled=galleryPage===totalPages;
+
+  document.querySelectorAll(".gallery-page").forEach(btn=>{
+    btn.onclick=()=>{
+      galleryPage=Number(btn.dataset.page);
+      renderGallery();
+    };
+  });
+}
+
+galleryPrev.onclick=()=>{
+  if(galleryPage>1){
+    galleryPage--;
+    renderGallery();
+  }
+};
+
+galleryNext.onclick=()=>{
+  const totalPages=Math.ceil(galleryImages.length/galleryPerPage);
+  if(galleryPage<totalPages){
+    galleryPage++;
+    renderGallery();
+  }
+};
+
+renderGallery();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El 9 Restaurante Lounge Yucateco</title>
+  <meta name="description" content="El 9 Restaurante Lounge Yucateco. Cocina yucateca tradicional en Quer&eacute;taro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #000;
+      --soft-black: #0a0807;
+      --panel: #262121;
+      --gold: #d7a600;
+      --gold-dark: #b58b00;
+      --cream: #fffaf1;
+      --brown: #3b2418;
+      --white: #fff;
+      --page-gutter: clamp(24px, 6.5vw, 118px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 112px;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Montserrat", Arial, sans-serif;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(46px);
+      transition: opacity 720ms ease, transform 720ms ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero.reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    section[id] {
+      scroll-margin-top: 112px;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.94);
+      border-bottom: 1px solid rgba(215, 166, 0, 0.18);
+      transition: background 220ms ease, transform 220ms ease;
+    }
+
+    .header-inner {
+      width: auto;
+      min-height: 156px;
+      margin: 0 auto;
+      padding: 14px var(--page-gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 34px;
+      transition: min-height 220ms ease, padding 220ms ease;
+    }
+
+    .header-logo {
+      width: 104px;
+      flex: 0 0 auto;
+      transition: width 220ms ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(0, 0, 0, 0.98);
+    }
+
+    .site-header.scrolled .header-inner {
+      min-height: 92px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .site-header.scrolled .header-logo {
+      width: 50px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(18px, 2.1vw, 34px);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .main-nav a,
+    .menu-parent > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .main-nav a::before,
+    .menu-parent > span::before {
+      content: "*";
+      color: var(--gold);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .main-nav a:hover,
+    .menu-parent:hover > span {
+      color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .menu-parent {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .submenu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 248px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.96);
+      border: 1px solid rgba(215, 166, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .menu-parent:hover .submenu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .submenu a,
+    .submenu span {
+      display: block;
+      padding: 13px 14px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .submenu a::before {
+      display: none;
+    }
+
+    .submenu span {
+      color: rgba(215, 166, 0, 0.55);
+      cursor: default;
+    }
+
+    .menu-button {
+      display: none;
+      width: 56px;
+      height: 44px;
+      border: 1px solid rgba(215, 166, 0, 0.65);
+      background: transparent;
+      color: var(--gold);
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-button span,
+    .menu-button span::before,
+    .menu-button span::after {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .menu-button span {
+      position: relative;
+    }
+
+    .menu-button span::before,
+    .menu-button span::after {
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-button span::before {
+      top: -7px;
+    }
+
+    .menu-button span::after {
+      top: 7px;
+    }
+
+    .hero {
+      position: relative;
+      height: calc(100vh - 156px);
+      min-height: 560px;
+      margin-top: 156px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .slides,
+    .slide {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.018);
+      transition: opacity 950ms ease, transform 3200ms ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.12) 52%, rgba(0, 0, 0, 0.3)),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.2));
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1230px, calc(100% - 32px));
+      min-height: calc(100vh - 150px);
+      margin: 0 auto;
+      display: none;
+      align-items: center;
+      padding: 54px 0 88px;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      display: none;
+      width: clamp(210px, 22vw, 350px);
+      filter: drop-shadow(0 25px 38px rgba(0, 0, 0, 0.68));
+    }
+
+    .hero-title {
+      display: none;
+      margin: 0;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: clamp(70px, 9vw, 148px);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      line-height: 0.96;
+      text-transform: uppercase;
+      text-shadow: 0 16px 34px rgba(0, 0, 0, 0.58);
+    }
+
+    .hero-text {
+      display: none;
+      max-width: 560px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .btn.primary {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #080604;
+    }
+
+    .btn:hover {
+      background: var(--white);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .arrow {
+      position: absolute;
+      top: 56%;
+      z-index: 5;
+      width: 56px;
+      height: 56px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--white);
+      font-size: 34px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .arrow:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .arrow.prev {
+      left: 30px;
+    }
+
+    .arrow.next {
+      right: 30px;
+    }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      bottom: 28px;
+      z-index: 5;
+      display: flex;
+      gap: 11px;
+      transform: translateX(-50%);
+    }
+
+    .dot {
+      width: 40px;
+      height: 4px;
+      border: 0;
+      background: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+      transition: width 180ms ease, background 180ms ease;
+    }
+
+    .dot.active {
+      width: 62px;
+      background: var(--gold);
+    }
+
+    .access {
+      border-top: 4px solid var(--gold);
+      border-bottom: 4px solid var(--gold);
+      background: var(--white);
+      color: #1c1512;
+      padding: clamp(100px, 12vw, 170px) 0;
+    }
+
+    .wrap {
+      width: auto;
+      max-width: 1240px;
+      padding-left: var(--page-gutter);
+      padding-right: var(--page-gutter);
+      margin: 0 auto;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 58px);
+    }
+
+    .access-card {
+      text-align: center;
+    }
+
+    .circle {
+      width: min(100%, 285px);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 50%;
+      box-shadow: none;
+      transition: transform 260ms ease, box-shadow 260ms ease, filter 260ms ease;
+    }
+
+    .access-card:nth-child(2) .circle {
+      width: min(100%, 520px);
+    }
+
+    .circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms ease;
+    }
+
+    .access-card:hover .circle {
+      transform: translateY(16px) scale(0.93);
+      box-shadow: none;
+      filter: saturate(1.08);
+    }
+
+    .access-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .access-card span {
+      display: none;
+      margin-top: 20px;
+      color: #1d1714;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .dark-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+      padding: clamp(96px, 11vw, 160px) 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Montserrat", Arial, sans-serif;
+      font-size: clamp(82px, 9vw, 165px);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 470px) 1fr;
+      align-items: center;
+      gap: clamp(46px, 8vw, 112px);
+    }
+
+    .about-heading {
+      max-width: 980px;
+      margin: 0 auto clamp(70px, 8vw, 110px);
+      text-align: center;
+    }
+
+    .about-heading .section-title {
+      color: #fff;
+    }
+
+    .about-art {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      outline: 0;
+      outline-offset: 0;
+      filter: drop-shadow(0 32px 65px rgba(0, 0, 0, 0.54));
+    }
+
+    .about-logo {
+      width: 132px;
+      margin: 0 auto 30px;
+    }
+
+    .copy {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 18px;
+      line-height: 1.85;
+      letter-spacing: 0.16em;
+      text-align: justify;
+    }
+
+    .copy p {
+      margin: 0 0 18px;
+    }
+
+    .about-quote {
+      margin: 0 0 28px;
+      color: #fff;
+      font-size: clamp(20px, 2vw, 30px);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .menu-section {
+      border-top: 4px solid var(--gold);
+      border-bottom: 4px solid var(--gold);
+      background: var(--panel);
+      padding: clamp(70px, 8vw, 106px) 0;
+    }
+
+    .menu-section .section-title {
+      font-size: clamp(54px, 5.6vw, 94px);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 90px);
+    }
+
+    .menu-section .section-title,
+    .gallery .section-title,
+    .locations .section-title {
+      color: #fff;
+    }
+
+    .menu-options {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(30px, 5vw, 62px);
+    }
+
+    .menu-card {
+      display: block;
+      text-align: center;
+    }
+
+    .menu-card.disabled {
+      cursor: default;
+    }
+
+    .menu-card .circle {
+      width: clamp(205px, 17vw, 260px);
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+    }
+
+    .menu-card:hover .circle {
+      transform: translateY(14px) scale(0.94);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+    }
+
+    .menu-card strong {
+      display: block;
+      margin-top: 20px;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .menu-card:not(.disabled):hover strong {
+      color: var(--gold);
+    }
+
+    .gallery {
+      background: #000;
+      padding: clamp(76px, 9vw, 122px) 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .gallery-grid a {
+      display: block;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 1;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 700ms ease, filter 300ms ease;
+    }
+
+    .gallery-grid a:hover img {
+      transform: scale(1.1);
+      filter: brightness(0.78);
+    }
+
+    .locations {
+      background: var(--panel);
+      padding: clamp(76px, 9vw, 122px) 0;
+    }
+
+    .location-row {
+      display: grid;
+      grid-template-columns: minmax(290px, 420px) minmax(420px, 1fr);
+      gap: clamp(34px, 6vw, 72px);
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .locations-heading {
+      margin-bottom: clamp(44px, 6vw, 78px);
+      max-width: 1160px;
+    }
+
+    .locations-heading .section-title {
+      font-size: clamp(52px, 6.5vw, 106px);
+      max-width: 1120px;
+      overflow-wrap: anywhere;
+    }
+
+    .location-copy {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .location-copy h3 {
+      margin: 0 0 16px;
+      color: var(--gold);
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .location-map iframe {
+      width: 100%;
+      height: 285px;
+      border: 0;
+      background: #111;
+    }
+
+    .map-note {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.44);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .billing {
+      background: var(--cream);
+      color: #1c1512;
+      padding: clamp(118px, 12vw, 170px) 0 clamp(76px, 9vw, 122px);
+    }
+
+    .billing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(34px, 6vw, 76px);
+      align-items: start;
+    }
+
+    .billing .section-title {
+      color: #1c1512;
+      font-size: clamp(58px, 6.7vw, 106px);
+      max-width: 980px;
+    }
+
+    .billing p {
+      color: #5f493f;
+      line-height: 1.8;
+    }
+
+    .billing-copy {
+      max-width: 980px;
+    }
+
+    .billing-action {
+      margin-top: 28px;
+      min-height: 52px;
+      border: 0;
+      background: var(--gold);
+      color: #0a0807;
+      padding: 0 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .billing-action:hover {
+      transform: translateY(-2px);
+      background: var(--gold-dark);
+    }
+
+    .billing-status {
+      display: none;
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--gold);
+      background: rgba(255, 255, 255, 0.72);
+      color: #1c1512;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .billing-status.show {
+      display: block;
+    }
+
+    .billing-status.error {
+      border-left-color: #9a2c1f;
+      background: #fff0ec;
+      color: #5b1b14;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(920px, 100%);
+      max-height: min(88vh, 860px);
+      overflow: auto;
+      background: #fffaf1;
+      color: #1c1512;
+      border: 1px solid rgba(215, 166, 0, 0.35);
+      box-shadow: 0 34px 120px rgba(0, 0, 0, 0.48);
+      padding: clamp(24px, 4vw, 42px);
+      animation: modalIn 260ms ease both;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(59, 36, 24, 0.18);
+      background: #fff;
+      color: #1c1512;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .billing-form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid rgba(59, 36, 24, 0.12);
+      box-shadow: 0 22px 68px rgba(59, 36, 24, 0.11);
+    }
+
+    .billing-form p {
+      margin: 0;
+      color: #5f493f;
+      line-height: 1.75;
+    }
+
+    .billing-subtitle {
+      margin: 0 0 18px;
+      color: #1c1512;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .billing-list {
+      margin: 8px 0 24px;
+      padding-left: 20px;
+      color: #3d2a22;
+      line-height: 1.8;
+    }
+
+    .form-note {
+      margin-top: -4px;
+      color: #7a6358;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.55;
+      text-transform: none;
+    }
+
+    .billing-mail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .billing-email {
+      display: inline-block;
+      margin: 8px 0 22px;
+      color: #1c1512;
+      font-size: clamp(20px, 2vw, 30px);
+      font-weight: 800;
+      word-break: break-word;
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-underline-offset: 6px;
+    }
+
+    .billing-mail-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 0;
+      background: var(--gold);
+      color: #0a0807;
+      padding: 0 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .billing-mail-button.secondary {
+      background: #1c1512;
+      color: #fff;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .billing-form label {
+      display: grid;
+      gap: 7px;
+      color: #3d2a22;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .billing-form input,
+    .billing-form select,
+    .billing-form textarea {
+      width: 100%;
+      border: 1px solid rgba(59, 36, 24, 0.18);
+      background: #fffaf1;
+      color: #1c1512;
+      padding: 13px 12px;
+      outline: 0;
+    }
+
+    .billing-form input[type="file"] {
+      background: #fff;
+      padding: 10px 12px;
+    }
+
+    .billing-form textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .billing-form button {
+      min-height: 48px;
+      border: 0;
+      background: var(--gold);
+      color: #0a0807;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .form-actions button {
+      padding: 0 24px;
+    }
+
+    .form-message {
+      color: #9a2c1f;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .site-footer {
+      background: #0b0d12;
+      border-top: 1px solid rgba(215, 166, 0, 0.18);
+      padding: 86px 16px 38px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      align-items: start;
+      gap: 56px;
+    }
+
+    .footer-logo {
+      width: 158px;
+      margin: 0 auto;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .footer-kicker {
+      margin: 0 0 20px;
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 27px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .footer-social a {
+      color: rgba(255, 255, 255, 0.48);
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .footer-social a:hover {
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .footer-google {
+      width: min(640px, 100%);
+      margin: 54px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 46px;
+    }
+
+    .footer-google img {
+      width: 34px;
+      margin: 0 auto 14px;
+    }
+
+    .footer-google span {
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .footer-copy {
+      margin: 52px 0 0;
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 11px;
+    }
+
+    .reserve {
+      position: fixed;
+      right: 28px;
+      bottom: 26px;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 20px 48px rgba(215, 166, 0, 0.4);
+      transition: transform 180ms ease;
+    }
+
+    .reserve:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .reserve svg {
+      width: 33px;
+      height: 33px;
+    }
+
+    @media (max-width: 1020px) {
+      :root {
+        --page-gutter: clamp(20px, 7vw, 64px);
+      }
+
+      .header-inner {
+        min-height: 96px;
+      }
+
+      .header-logo {
+        width: 86px;
+      }
+
+      .site-header.scrolled .header-inner {
+        min-height: 74px;
+      }
+
+      .site-header.scrolled .header-logo {
+        width: 46px;
+      }
+
+      .menu-button {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .main-nav {
+        position: absolute;
+        top: 96px;
+        right: var(--page-gutter);
+        display: none;
+        width: min(330px, calc(100vw - (var(--page-gutter) * 2)));
+        padding: 20px;
+        border: 1px solid rgba(215, 166, 0, 0.26);
+        background: rgba(0, 0, 0, 0.98);
+        box-shadow: 0 22px 80px rgba(0, 0, 0, 0.5);
+      }
+
+      .main-nav.open {
+        display: grid;
+        justify-content: start;
+      }
+
+      .menu-parent {
+        padding: 0;
+      }
+
+      .submenu {
+        position: static;
+        width: 100%;
+        margin: 10px 0 8px 18px;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        border-color: rgba(215, 166, 0, 0.16);
+      }
+
+      .hero {
+        height: auto;
+        min-height: 560px;
+        margin-top: 122px;
+      }
+
+      .hero-inner {
+        min-height: calc(100vh - 96px);
+      }
+
+      .access-grid,
+      .about-grid,
+      .menu-layout,
+      .location-row,
+      .billing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .access-grid {
+        gap: 42px;
+      }
+
+      .access-card:nth-child(2) .circle {
+        width: min(88vw, 420px);
+      }
+
+      .section-title {
+        font-size: clamp(48px, 12vw, 98px);
+        letter-spacing: 0.06em;
+      }
+
+      .about-heading {
+        text-align: left;
+      }
+
+      .copy {
+        letter-spacing: 0.08em;
+        font-size: 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .menu-options {
+        flex-wrap: nowrap;
+      }
+
+      .footer-inner,
+      .footer-google {
+        grid-template-columns: 1fr;
+      }
+
+      .locations-heading .section-title {
+        font-size: clamp(38px, 10vw, 72px);
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --page-gutter: 28px;
+      }
+
+      .hero-logo {
+        width: 190px;
+      }
+
+      .hero-actions,
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .menu-options {
+        flex-direction: row;
+        gap: 22px;
+        justify-content: center;
+      }
+
+      .menu-card .circle {
+        width: min(38vw, 180px);
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .arrow {
+        top: auto;
+        bottom: 84px;
+        width: 46px;
+        height: 46px;
+        font-size: 28px;
+      }
+
+      .arrow.prev {
+        left: 16px;
+      }
+
+      .arrow.next {
+        right: 16px;
+      }
+
+      .dot {
+        width: 28px;
+      }
+
+      .dot.active {
+        width: 42px;
+      }
+
+      .circle {
+        width: min(78vw, 314px);
+      }
+
+      .access-card:nth-child(2) .circle {
+        width: min(86vw, 360px);
+      }
+
+      .menu-section .section-title,
+      .billing .section-title {
+        font-size: clamp(48px, 15vw, 76px);
+      }
+
+      .locations-heading .section-title {
+        font-size: clamp(34px, 10vw, 56px);
+        letter-spacing: 0.04em;
+        line-height: 1.05;
+      }
+
+      .about-quote {
+        letter-spacing: 0.1em;
+      }
+
+      .location-map iframe {
+        height: 240px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .reserve {
+        right: 16px;
+        bottom: 16px;
+        width: 62px;
+        height: 62px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" aria-label="Inicio">
+        <img class="header-logo" src="img/logo-blanco.png" alt="El 9 Restaurante Lounge Yucateco">
+      </a>
+
+      <button class="menu-button" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir men&uacute;"><span></span></button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegacion principal">
+        <a href="#nosotros">Nosotros</a>
+        <div class="menu-parent">
+          <span>Men&uacute;</span>
+          <div class="submenu">
+            <span>Desayunos</span>
+            <a href="https://simples-menus.com/restaurant/el-nueve?location=JAR" target="_blank" rel="noopener noreferrer">Comidas</a>
+          </div>
+        </div>
+        <a href="#sucursales">Sucursales</a>
+        <a href="#facturacion">Facturaci&oacute;n</a>
+        <a href="#galeria">Galer&iacute;a</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero reveal" aria-label="Inicio">
+      <div class="slides" aria-hidden="true">
+        <img class="slide active" src="img/el9-slide-1.jpg" alt="">
+        <img class="slide" src="img/el9-slide-2.jpg" alt="">
+        <img class="slide" src="img/el9-slide-3.jpg" alt="">
+        <img class="slide" src="img/el9-slide-4.jpg" alt="">
+      </div>
+
+      <button class="arrow prev" id="prevSlide" type="button" aria-label="Imagen anterior">&#8249;</button>
+      <button class="arrow next" id="nextSlide" type="button" aria-label="Imagen siguiente">&#8250;</button>
+      <div class="dots" id="dots" aria-label="Indicadores del carrusel"></div>
+    </section>
+
+    <section class="access reveal" aria-label="Accesos principales">
+      <div class="wrap access-grid">
+        <a class="access-card" href="#menu">
+          <div class="circle">
+            <img src="img/acceso1.png" alt="Acceso al menu">
+          </div>
+          <span>Men&uacute;</span>
+        </a>
+
+        <a class="access-card" href="#sucursales">
+          <div class="circle">
+            <img src="img/acceso2.png" alt="Acceso a sucursales">
+          </div>
+          <span>Sucursales</span>
+        </a>
+
+        <a class="access-card" href="#facturacion">
+          <div class="circle">
+            <img src="img/acceso3.png" alt="Acceso a facturaci&oacute;n">
+          </div>
+          <span>Facturaci&oacute;n</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="nosotros" class="dark-section reveal">
+      <div class="wrap">
+        <div class="about-heading">
+          <h2 class="section-title">Acerca de Nosotros</h2>
+        </div>
+
+        <div class="about-grid">
+          <img class="about-art" src="img/el92-1.png" alt="Platillo tradicional de El 9">
+          <div>
+            <img class="about-logo" src="img/logo-blanco.png" alt="El 9">
+            <p class="about-quote">"Un pedacito de Yucat&aacute;n en el coraz&oacute;n de Quer&eacute;taro"</p>
+            <div class="copy">
+              <p>El 20 de marzo de 2010 abrimos nuestras puertas en Quer&eacute;taro, con una trayectoria de 12 a&ntilde;os y m&aacute;s de 60 a&ntilde;os de tradici&oacute;n familiar. Nosotros somos El 9, restaurante tradicional de gastronom&iacute;a yucateca.</p>
+              <p>Hemos recopilado las emblem&aacute;ticas recetas de la comida yucateca con el toque de nuestra familia. Trabajamos d&iacute;a con d&iacute;a para generar un deleite sensorial para el paladar de todos nuestros clientes, en un ambiente c&aacute;lido, ameno y 100% familiar.</p>
+              <p>Gracias por dejarnos ser parte de tu vida, de Quer&eacute;taro y continuar con esta gran tradici&oacute;n queretanamente yucateca.</p>
+              <p>Tenemos dos sucursales: Bernardo Quintana y Jardines de la Hacienda. Conoce nuestras ubicaciones y tel&eacute;fonos <a href="#sucursales" style="color:#d7a600;">AQU&Iacute;</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section reveal">
+      <div class="wrap menu-layout">
+        <div>
+          <p class="eyebrow">Sabores de casa</p>
+          <h2 class="section-title">Men&uacute;</h2>
+        </div>
+
+        <div class="menu-options">
+          <div class="menu-card disabled" aria-disabled="true">
+            <div class="circle">
+              <img src="img/menu1.png" alt="Desayunos">
+            </div>
+            <strong>Desayunos</strong>
+          </div>
+
+          <a class="menu-card" href="https://simples-menus.com/restaurant/el-nueve?location=JAR" target="_blank" rel="noopener noreferrer">
+            <div class="circle">
+              <img src="img/menu2.png" alt="Comidas">
+            </div>
+            <strong>Comidas</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="gallery reveal">
+      <div class="wrap">
+        <p class="eyebrow">Galer&iacute;a</p>
+          <h2 class="section-title">Galer&iacute;a</h2>
+
+        <div class="gallery-grid">
+          <a href="img/El9yucateco-2-scaled.jpg" target="_blank"><img src="img/El9yucateco-2-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/El9yucateco-9-scaled.jpg" target="_blank"><img src="img/El9yucateco-9-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/IMG_8146-1-scaled.jpg" target="_blank"><img src="img/IMG_8146-1-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/El9yucateco-3-scaled.jpg" target="_blank"><img src="img/El9yucateco-3-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/DSC5804-scaled.jpg" target="_blank"><img src="img/DSC5804-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/El9yucateco-11-scaled.jpg" target="_blank"><img src="img/El9yucateco-11-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/DSC5740-scaled.jpg" target="_blank"><img src="img/DSC5740-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+          <a href="img/IMG_8175-scaled.jpg" target="_blank"><img src="img/IMG_8175-scaled.jpg" alt="Galer&iacute;a El 9"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sucursales" class="locations reveal">
+      <div class="wrap">
+        <div class="locations-heading">
+          <p class="eyebrow">Ubicaciones</p>
+          <h2 class="section-title">Nuestras sucursales</h2>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="location-row">
+          <div class="location-copy">
+            <h3>El 9 BQ</h3>
+            <p>Blv. Bernardo Quintana #9, &Aacute;lamos 2da Secci&oacute;n.</p>
+            <p>Abierto de lunes a domingo de 9am a 6pm.</p>
+            <p>Tel: (442) 245 2694</p>
+          </div>
+          <div class="location-map">
+          <iframe src="https://www.google.com/maps?q=Restaurante%20El%209%20BQ%20Quer%C3%A9taro&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa El 9 BQ"></iframe>
+          </div>
+        </div>
+
+        <div class="location-row">
+          <div class="location-copy">
+            <h3>El 9 JH</h3>
+            <p>Hda. Chintepec 114, Jardines de la Hacienda.</p>
+            <p>Abierto de lunes a domingo de 9am a 6pm.</p>
+            <p>Tel: (442) 215 7706</p>
+          </div>
+          <div class="location-map">
+          <iframe src="https://www.google.com/maps?q=Restaurante%20El%209%20Jardines%20de%20la%20Hacienda%20Quer%C3%A9taro&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa El 9 JH"></iframe>
+          </div>
+        </div>
+        <p class="map-note">Si el mapa captura el scroll, usa Ctrl + rueda del mouse para acercar o alejar.</p>
+      </div>
+    </section>
+
+    <section id="facturacion" class="billing reveal">
+      <div class="wrap billing-grid">
+        <div class="billing-copy">
+          <p class="eyebrow">Facturaci&oacute;n</p>
+          <h2 class="section-title">Solicita tu factura</h2>
+          <p>Primero selecciona la sucursal donde consumiste y despu&eacute;s llena tus datos fiscales. La solicitud se enviar&aacute; directamente al correo de facturaci&oacute;n correspondiente.</p>
+          <button class="billing-action" type="button" data-open-billing>Iniciar solicitud</button>
+          <div class="billing-status" data-billing-status role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer reveal">
+    <div class="footer-inner">
+      <div>
+        <img class="footer-logo" src="img/logo-blanco.png" alt="El 9">
+      </div>
+
+      <div>
+        <p class="footer-kicker">Restaurante El 9 Yucateco</p>
+        <nav class="footer-nav" aria-label="Navegacion del pie">
+          <a href="#nosotros">*Nosotros</a>
+          <a href="#menu">*Men&uacute;</a>
+          <a href="#sucursales">*Sucursales</a>
+          <a href="#facturacion">*Facturaci&oacute;n</a>
+          <a href="#galeria">*Galer&iacute;a</a>
+        </nav>
+      </div>
+
+      <div class="footer-social" aria-label="Redes sociales">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Tripadvisor"><i class="fa-brands fa-tripadvisor"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-google">
+      <a href="#sucursales">
+        <img src="img/google-logo.png" alt="Google">
+        <span>Jardines de la Hacienda</span>
+      </a>
+      <a href="#sucursales">
+        <img src="img/google-logo.png" alt="Google">
+        <span>Bernardo Quintana</span>
+      </a>
+    </div>
+
+    <p class="footer-copy">El 9 Restaurante Lounge Yucateco</p>
+  </footer>
+
+  <div class="modal" id="billingModal" role="dialog" aria-modal="true" aria-labelledby="billingTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-billing aria-label="Cerrar">&times;</button>
+      <form class="billing-form" action="enviar-factura.php" method="post" enctype="multipart/form-data" data-billing-form>
+        <p class="billing-subtitle" id="billingTitle">&iquest;Necesitas facturar?</p>
+        <p>Selecciona la sucursal y adjunta tu ticket junto con tu constancia de situaci&oacute;n fiscal. No guardamos estos archivos en la p&aacute;gina; s&oacute;lo se env&iacute;an por correo.</p>
+
+        <label>
+          Sucursal
+          <select name="sucursal" required>
+            <option value="">Selecciona una sucursal</option>
+            <option value="bq">Bernardo Quintana</option>
+            <option value="jh">Jardines de la Hacienda</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label>
+            Nombre o raz&oacute;n social
+            <input type="text" name="razon_social" maxlength="140" required autocomplete="organization">
+          </label>
+          <label>
+            RFC
+            <input type="text" name="rfc" maxlength="13" required autocomplete="off">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label>
+            C&oacute;digo postal
+            <input type="text" name="codigo_postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required autocomplete="postal-code">
+          </label>
+          <label>
+            Tel&eacute;fono
+            <input type="tel" name="telefono" inputmode="numeric" minlength="10" maxlength="10" pattern="[0-9]{10}" required autocomplete="tel">
+          </label>
+        </div>
+
+        <label>
+          Correo
+          <input type="email" name="correo" maxlength="160" required autocomplete="email">
+        </label>
+
+        <div class="field-row">
+          <label>
+            Ticket de compra
+            <input type="file" name="ticket" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required>
+            <span class="form-note">PDF, JPG, PNG o WEBP. M&aacute;ximo 5 MB.</span>
+          </label>
+          <label>
+            Constancia de situaci&oacute;n fiscal
+            <input type="file" name="constancia" accept=".pdf,application/pdf" required>
+            <span class="form-note">PDF. M&aacute;ximo 5 MB.</span>
+          </label>
+        </div>
+
+        <label>
+          Comentarios opcionales
+          <textarea name="comentarios" maxlength="600" placeholder="Forma de pago, uso de CFDI u otra indicaci&oacute;n"></textarea>
+        </label>
+
+        <label class="hp-field" aria-hidden="true">
+          Sitio web
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </label>
+
+        <input type="hidden" name="form_loaded_at" data-form-time>
+
+        <div class="form-actions">
+          <button type="submit">Enviar solicitud</button>
+          <span class="form-message" data-form-message></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <a class="reserve" href="https://aidereservaciones.com/el9/" target="_blank" rel="noopener noreferrer" aria-label="Reservar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M8 7V3m8 4V3M5 11h14M7 5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"></path>
+    </svg>
+  </a>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const dots = document.getElementById("dots");
+    const prev = document.getElementById("prevSlide");
+    const next = document.getElementById("nextSlide");
+    const siteHeader = document.querySelector(".site-header");
+    const menuButton = document.querySelector(".menu-button");
+    const mainNav = document.getElementById("mainNav");
+    const billingModal = document.getElementById("billingModal");
+    const openBilling = document.querySelector("[data-open-billing]");
+    const closeBilling = document.querySelector("[data-close-billing]");
+    const billingForm = document.querySelector("[data-billing-form]");
+    const billingStatus = document.querySelector("[data-billing-status]");
+    const formMessage = document.querySelector("[data-form-message]");
+    const formTime = document.querySelector("[data-form-time]");
+    const maxUploadBytes = 5 * 1024 * 1024;
+    let currentSlide = 0;
+    let slideTimer;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.className = index === 0 ? "dot active" : "dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", "Ir a imagen " + (index + 1));
+      dot.addEventListener("click", () => showSlide(index, true));
+      dots.appendChild(dot);
+    });
+
+    function showSlide(index, restart) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle("active", slideIndex === currentSlide);
+      });
+      Array.from(dots.children).forEach((dot, dotIndex) => {
+        dot.classList.toggle("active", dotIndex === currentSlide);
+      });
+      if (restart) restartSlider();
+    }
+
+    function advanceSlide() {
+      showSlide(currentSlide + 1, false);
+    }
+
+    function restartSlider() {
+      window.clearInterval(slideTimer);
+      slideTimer = window.setInterval(advanceSlide, 4800);
+    }
+
+    prev.addEventListener("click", () => showSlide(currentSlide - 1, true));
+    next.addEventListener("click", () => showSlide(currentSlide + 1, true));
+    restartSlider();
+
+    function updateHeader() {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 80);
+    }
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealItems.forEach((item) => revealObserver.observe(item));
+
+    function openBillingModal() {
+      billingModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (formTime) {
+        formTime.value = Math.floor(Date.now() / 1000);
+      }
+    }
+
+    function closeBillingModal() {
+      billingModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openBilling.addEventListener("click", openBillingModal);
+    closeBilling.addEventListener("click", closeBillingModal);
+
+    billingModal.addEventListener("click", (event) => {
+      if (event.target === billingModal) {
+        closeBillingModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && billingModal.classList.contains("open")) {
+        closeBillingModal();
+      }
+    });
+
+    function showBillingStatus() {
+      if (!billingStatus) return;
+
+      const params = new URLSearchParams(window.location.search);
+      const result = params.get("factura");
+      if (!result) return;
+
+      billingStatus.classList.add("show");
+      if (result === "ok") {
+        billingStatus.classList.remove("error");
+        billingStatus.textContent = "Tu solicitud fue enviada correctamente. La sucursal seleccionada recibira tus datos y archivos por correo.";
+      } else {
+        billingStatus.classList.add("error");
+        billingStatus.textContent = params.get("msg") || "No pudimos enviar la solicitud. Revisa los datos e intenta nuevamente.";
+      }
+
+      billingStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function extensionOf(fileName) {
+      return fileName.split(".").pop().toLowerCase();
+    }
+
+    function validateSelectedFile(input, allowedExtensions) {
+      const file = input.files && input.files[0];
+      if (!file) return "Falta seleccionar un archivo.";
+      if (file.size > maxUploadBytes) return "Cada archivo debe pesar maximo 5 MB.";
+      if (!allowedExtensions.includes(extensionOf(file.name))) {
+        return "El tipo de archivo seleccionado no esta permitido.";
+      }
+      return "";
+    }
+
+    if (billingForm) {
+      billingForm.addEventListener("submit", (event) => {
+        const ticketInput = billingForm.querySelector('input[name="ticket"]');
+        const constanciaInput = billingForm.querySelector('input[name="constancia"]');
+        const ticketError = validateSelectedFile(ticketInput, ["pdf", "jpg", "jpeg", "png", "webp"]);
+        const constanciaError = validateSelectedFile(constanciaInput, ["pdf"]);
+
+        if (ticketError || constanciaError) {
+          event.preventDefault();
+          if (formMessage) {
+            formMessage.textContent = ticketError || constanciaError;
+          }
+          return;
+        }
+
+        if (formTime && !formTime.value) {
+          formTime.value = Math.floor(Date.now() / 1000);
+        }
+
+        if (formMessage) {
+          formMessage.textContent = "Enviando solicitud...";
+        }
+
+        const submitButton = billingForm.querySelector('button[type="submit"]');
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = "Enviando...";
+        }
+      });
+    }
+
+    showBillingStatus();
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+  </script>
+</body>
+</html>
